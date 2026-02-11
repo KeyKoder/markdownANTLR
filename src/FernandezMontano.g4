@@ -24,7 +24,7 @@ START_ITAL : (('*' CHAR_NOT_NL* '*' ) | ('_' CHAR_NOT_NL* '_' )) { System.out.pr
 
 HYPERLINK_START : '[' CHAR_NOT_NL* ']';
 HYPERLINK_END : '(' ('http' 's'? '://') URL_VALID_CHARS* ')';
-HYPERLINK_END_INVALID : '(' URL_VALID_CHARS* ')';
+HYPERLINK_END_INVALID : '(' .*? ')';
 
 HYPERLINK : HYPERLINK_START HYPERLINK_END { System.out.print("<a href=\"" + getText().substring(getText().lastIndexOf("(")+1, getText().length()-1) + "\">" + getText().substring(1, getText().lastIndexOf("(")-1) + "</a>"); };
 HYPERLINK_INVALID : HYPERLINK_START HYPERLINK_END_INVALID { System.out.print("<a href=\"" + getText().substring(getText().lastIndexOf("(")+1, getText().length()-1) + "\">" + getText().substring(1, getText().lastIndexOf("(")-1) + "(URL enlace aparentemente incorrecta)</a>"); };
