@@ -1,4 +1,4 @@
-// Generated from C:/Users/victo/Documents/uni/urjc/pl/markdownANTLR/src/FernandezMontano.g4 by ANTLR 4.13.2
+// Generated from C:/Users/victo/Documents/uni/urjc/pl/markdownANTLR/src/FernandezMontanoParser.g4 by ANTLR 4.13.2
 import org.antlr.v4.runtime.atn.*;
 import org.antlr.v4.runtime.dfa.DFA;
 import org.antlr.v4.runtime.*;
@@ -18,7 +18,8 @@ public class FernandezMontanoParser extends Parser {
 	public static final int
 		H1=1, H2=2, H3=3, H4=4, H5=5, H6=6, HR=7, CODE=8, BLOCKQUOTE=9, START_BOLD=10, 
 		START_ITAL=11, HYPERLINK_START=12, HYPERLINK_END=13, HYPERLINK_END_INVALID=14, 
-		HYPERLINK=15, HYPERLINK_INVALID=16, PLAINTEXT=17;
+		HYPERLINK=15, HYPERLINK_INVALID=16, UL=17, PLAINTEXT=18, LI=19, LI_TEXT=20, 
+		LI_END=21, UL_END=22;
 	public static final int
 		RULE_r = 0;
 	private static String[] makeRuleNames() {
@@ -30,6 +31,8 @@ public class FernandezMontanoParser extends Parser {
 
 	private static String[] makeLiteralNames() {
 		return new String[] {
+			null, null, null, null, null, null, null, null, null, null, null, null, 
+			null, null, null, null, null, null, null, "'- '"
 		};
 	}
 	private static final String[] _LITERAL_NAMES = makeLiteralNames();
@@ -37,7 +40,8 @@ public class FernandezMontanoParser extends Parser {
 		return new String[] {
 			null, "H1", "H2", "H3", "H4", "H5", "H6", "HR", "CODE", "BLOCKQUOTE", 
 			"START_BOLD", "START_ITAL", "HYPERLINK_START", "HYPERLINK_END", "HYPERLINK_END_INVALID", 
-			"HYPERLINK", "HYPERLINK_INVALID", "PLAINTEXT"
+			"HYPERLINK", "HYPERLINK_INVALID", "UL", "PLAINTEXT", "LI", "LI_TEXT", 
+			"LI_END", "UL_END"
 		};
 	}
 	private static final String[] _SYMBOLIC_NAMES = makeSymbolicNames();
@@ -75,7 +79,7 @@ public class FernandezMontanoParser extends Parser {
 	}
 
 	@Override
-	public String getGrammarFileName() { return "FernandezMontano.g4"; }
+	public String getGrammarFileName() { return "FernandezMontanoParser.g4"; }
 
 	@Override
 	public String[] getRuleNames() { return ruleNames; }
@@ -145,6 +149,26 @@ public class FernandezMontanoParser extends Parser {
 		public TerminalNode HYPERLINK_INVALID(int i) {
 			return getToken(FernandezMontanoParser.HYPERLINK_INVALID, i);
 		}
+		public List<TerminalNode> UL() { return getTokens(FernandezMontanoParser.UL); }
+		public TerminalNode UL(int i) {
+			return getToken(FernandezMontanoParser.UL, i);
+		}
+		public List<TerminalNode> LI() { return getTokens(FernandezMontanoParser.LI); }
+		public TerminalNode LI(int i) {
+			return getToken(FernandezMontanoParser.LI, i);
+		}
+		public List<TerminalNode> LI_TEXT() { return getTokens(FernandezMontanoParser.LI_TEXT); }
+		public TerminalNode LI_TEXT(int i) {
+			return getToken(FernandezMontanoParser.LI_TEXT, i);
+		}
+		public List<TerminalNode> LI_END() { return getTokens(FernandezMontanoParser.LI_END); }
+		public TerminalNode LI_END(int i) {
+			return getToken(FernandezMontanoParser.LI_END, i);
+		}
+		public List<TerminalNode> UL_END() { return getTokens(FernandezMontanoParser.UL_END); }
+		public TerminalNode UL_END(int i) {
+			return getToken(FernandezMontanoParser.UL_END, i);
+		}
 		public List<TerminalNode> PLAINTEXT() { return getTokens(FernandezMontanoParser.PLAINTEXT); }
 		public TerminalNode PLAINTEXT(int i) {
 			return getToken(FernandezMontanoParser.PLAINTEXT, i);
@@ -155,15 +179,15 @@ public class FernandezMontanoParser extends Parser {
 		@Override public int getRuleIndex() { return RULE_r; }
 		@Override
 		public void enterRule(ParseTreeListener listener) {
-			if ( listener instanceof FernandezMontanoListener ) ((FernandezMontanoListener)listener).enterR(this);
+			if ( listener instanceof FernandezMontanoParserListener ) ((FernandezMontanoParserListener)listener).enterR(this);
 		}
 		@Override
 		public void exitRule(ParseTreeListener listener) {
-			if ( listener instanceof FernandezMontanoListener ) ((FernandezMontanoListener)listener).exitR(this);
+			if ( listener instanceof FernandezMontanoParserListener ) ((FernandezMontanoParserListener)listener).exitR(this);
 		}
 		@Override
 		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
-			if ( visitor instanceof FernandezMontanoVisitor ) return ((FernandezMontanoVisitor<? extends T>)visitor).visitR(this);
+			if ( visitor instanceof FernandezMontanoParserVisitor ) return ((FernandezMontanoParserVisitor<? extends T>)visitor).visitR(this);
 			else return visitor.visitChildren(this);
 		}
 	}
@@ -178,12 +202,12 @@ public class FernandezMontanoParser extends Parser {
 			setState(5);
 			_errHandler.sync(this);
 			_la = _input.LA(1);
-			while ((((_la) & ~0x3f) == 0 && ((1L << _la) & 233470L) != 0)) {
+			while ((((_la) & ~0x3f) == 0 && ((1L << _la) & 8359934L) != 0)) {
 				{
 				{
 				setState(2);
 				_la = _input.LA(1);
-				if ( !((((_la) & ~0x3f) == 0 && ((1L << _la) & 233470L) != 0)) ) {
+				if ( !((((_la) & ~0x3f) == 0 && ((1L << _la) & 8359934L) != 0)) ) {
 				_errHandler.recoverInline(this);
 				}
 				else {
@@ -211,9 +235,9 @@ public class FernandezMontanoParser extends Parser {
 	}
 
 	public static final String _serializedATN =
-		"\u0004\u0001\u0011\t\u0002\u0000\u0007\u0000\u0001\u0000\u0005\u0000\u0004"+
+		"\u0004\u0001\u0016\t\u0002\u0000\u0007\u0000\u0001\u0000\u0005\u0000\u0004"+
 		"\b\u0000\n\u0000\f\u0000\u0007\t\u0000\u0001\u0000\u0000\u0000\u0001\u0000"+
-		"\u0000\u0001\u0002\u0000\u0001\u000b\u000f\u0011\b\u0000\u0005\u0001\u0000"+
+		"\u0000\u0001\u0002\u0000\u0001\u000b\u000f\u0016\b\u0000\u0005\u0001\u0000"+
 		"\u0000\u0000\u0002\u0004\u0007\u0000\u0000\u0000\u0003\u0002\u0001\u0000"+
 		"\u0000\u0000\u0004\u0007\u0001\u0000\u0000\u0000\u0005\u0003\u0001\u0000"+
 		"\u0000\u0000\u0005\u0006\u0001\u0000\u0000\u0000\u0006\u0001\u0001\u0000"+
