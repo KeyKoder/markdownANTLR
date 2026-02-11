@@ -17,8 +17,8 @@ public class FernandezMontanoParser extends Parser {
 		new PredictionContextCache();
 	public static final int
 		H1=1, H2=2, H3=3, H4=4, H5=5, H6=6, HR=7, CODE=8, BLOCKQUOTE=9, START_BOLD=10, 
-		START_ITAL=11, PLAINTEXT=12, OTHER_BOLD=13, END_BOLD=14, OTHER_ITAL=15, 
-		END_ITAL=16;
+		START_ITAL=11, HYPERLINK_START=12, HYPERLINK_END=13, HYPERLINK_END_INVALID=14, 
+		HYPERLINK=15, HYPERLINK_INVALID=16, PLAINTEXT=17;
 	public static final int
 		RULE_r = 0;
 	private static String[] makeRuleNames() {
@@ -36,8 +36,8 @@ public class FernandezMontanoParser extends Parser {
 	private static String[] makeSymbolicNames() {
 		return new String[] {
 			null, "H1", "H2", "H3", "H4", "H5", "H6", "HR", "CODE", "BLOCKQUOTE", 
-			"START_BOLD", "START_ITAL", "PLAINTEXT", "OTHER_BOLD", "END_BOLD", "OTHER_ITAL", 
-			"END_ITAL"
+			"START_BOLD", "START_ITAL", "HYPERLINK_START", "HYPERLINK_END", "HYPERLINK_END_INVALID", 
+			"HYPERLINK", "HYPERLINK_INVALID", "PLAINTEXT"
 		};
 	}
 	private static final String[] _SYMBOLIC_NAMES = makeSymbolicNames();
@@ -125,25 +125,9 @@ public class FernandezMontanoParser extends Parser {
 		public TerminalNode START_BOLD(int i) {
 			return getToken(FernandezMontanoParser.START_BOLD, i);
 		}
-		public List<TerminalNode> OTHER_BOLD() { return getTokens(FernandezMontanoParser.OTHER_BOLD); }
-		public TerminalNode OTHER_BOLD(int i) {
-			return getToken(FernandezMontanoParser.OTHER_BOLD, i);
-		}
-		public List<TerminalNode> END_BOLD() { return getTokens(FernandezMontanoParser.END_BOLD); }
-		public TerminalNode END_BOLD(int i) {
-			return getToken(FernandezMontanoParser.END_BOLD, i);
-		}
 		public List<TerminalNode> START_ITAL() { return getTokens(FernandezMontanoParser.START_ITAL); }
 		public TerminalNode START_ITAL(int i) {
 			return getToken(FernandezMontanoParser.START_ITAL, i);
-		}
-		public List<TerminalNode> OTHER_ITAL() { return getTokens(FernandezMontanoParser.OTHER_ITAL); }
-		public TerminalNode OTHER_ITAL(int i) {
-			return getToken(FernandezMontanoParser.OTHER_ITAL, i);
-		}
-		public List<TerminalNode> END_ITAL() { return getTokens(FernandezMontanoParser.END_ITAL); }
-		public TerminalNode END_ITAL(int i) {
-			return getToken(FernandezMontanoParser.END_ITAL, i);
 		}
 		public List<TerminalNode> BLOCKQUOTE() { return getTokens(FernandezMontanoParser.BLOCKQUOTE); }
 		public TerminalNode BLOCKQUOTE(int i) {
@@ -152,6 +136,14 @@ public class FernandezMontanoParser extends Parser {
 		public List<TerminalNode> CODE() { return getTokens(FernandezMontanoParser.CODE); }
 		public TerminalNode CODE(int i) {
 			return getToken(FernandezMontanoParser.CODE, i);
+		}
+		public List<TerminalNode> HYPERLINK() { return getTokens(FernandezMontanoParser.HYPERLINK); }
+		public TerminalNode HYPERLINK(int i) {
+			return getToken(FernandezMontanoParser.HYPERLINK, i);
+		}
+		public List<TerminalNode> HYPERLINK_INVALID() { return getTokens(FernandezMontanoParser.HYPERLINK_INVALID); }
+		public TerminalNode HYPERLINK_INVALID(int i) {
+			return getToken(FernandezMontanoParser.HYPERLINK_INVALID, i);
 		}
 		public List<TerminalNode> PLAINTEXT() { return getTokens(FernandezMontanoParser.PLAINTEXT); }
 		public TerminalNode PLAINTEXT(int i) {
@@ -186,12 +178,12 @@ public class FernandezMontanoParser extends Parser {
 			setState(5);
 			_errHandler.sync(this);
 			_la = _input.LA(1);
-			while ((((_la) & ~0x3f) == 0 && ((1L << _la) & 131070L) != 0)) {
+			while ((((_la) & ~0x3f) == 0 && ((1L << _la) & 233470L) != 0)) {
 				{
 				{
 				setState(2);
 				_la = _input.LA(1);
-				if ( !((((_la) & ~0x3f) == 0 && ((1L << _la) & 131070L) != 0)) ) {
+				if ( !((((_la) & ~0x3f) == 0 && ((1L << _la) & 233470L) != 0)) ) {
 				_errHandler.recoverInline(this);
 				}
 				else {
@@ -219,13 +211,13 @@ public class FernandezMontanoParser extends Parser {
 	}
 
 	public static final String _serializedATN =
-		"\u0004\u0001\u0010\t\u0002\u0000\u0007\u0000\u0001\u0000\u0005\u0000\u0004"+
+		"\u0004\u0001\u0011\t\u0002\u0000\u0007\u0000\u0001\u0000\u0005\u0000\u0004"+
 		"\b\u0000\n\u0000\f\u0000\u0007\t\u0000\u0001\u0000\u0000\u0000\u0001\u0000"+
-		"\u0000\u0001\u0001\u0000\u0001\u0010\b\u0000\u0005\u0001\u0000\u0000\u0000"+
-		"\u0002\u0004\u0007\u0000\u0000\u0000\u0003\u0002\u0001\u0000\u0000\u0000"+
-		"\u0004\u0007\u0001\u0000\u0000\u0000\u0005\u0003\u0001\u0000\u0000\u0000"+
-		"\u0005\u0006\u0001\u0000\u0000\u0000\u0006\u0001\u0001\u0000\u0000\u0000"+
-		"\u0007\u0005\u0001\u0000\u0000\u0000\u0001\u0005";
+		"\u0000\u0001\u0002\u0000\u0001\u000b\u000f\u0011\b\u0000\u0005\u0001\u0000"+
+		"\u0000\u0000\u0002\u0004\u0007\u0000\u0000\u0000\u0003\u0002\u0001\u0000"+
+		"\u0000\u0000\u0004\u0007\u0001\u0000\u0000\u0000\u0005\u0003\u0001\u0000"+
+		"\u0000\u0000\u0005\u0006\u0001\u0000\u0000\u0000\u0006\u0001\u0001\u0000"+
+		"\u0000\u0000\u0007\u0005\u0001\u0000\u0000\u0000\u0001\u0005";
 	public static final ATN _ATN =
 		new ATNDeserializer().deserialize(_serializedATN.toCharArray());
 	static {
