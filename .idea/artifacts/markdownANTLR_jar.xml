@@ -1,0 +1,9 @@
+<component name="ArtifactManager">
+  <artifact type="jar" build-on-make="true" name="markdownANTLR:jar">
+    <output-path>$PROJECT_DIR$/out/artifacts/markdownANTLR_jar</output-path>
+    <root id="archive" name="FernandezMontano.jar">
+      <element id="module-output" name="markdownANTLR" />
+      <element id="extracted-dir" path="$PROJECT_DIR$/../antlr-4.13.2-complete.jar" path-in-jar="/" />
+    </root>
+  </artifact>
+</component>
